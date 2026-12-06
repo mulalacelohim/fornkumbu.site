@@ -1,842 +1,166 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To My Beautiful Girl ❤️</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #160c13;
-    color: #fff0f3;
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
-}
-
-:root {
-    --pink: #f4a6bd;
-    --rose: #d76c91;
-    --cream: #fff0e9;
-    --dark: #160c13;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-#intro {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: radial-gradient(circle, #51243b, #160c13 75%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px;
-    transition: 1s ease;
-}
-
-#intro.hide {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.intro-heart {
-    font-size: 65px;
-    animation: heartbeat 1.5s infinite;
-}
-
-.script {
-    font-family: 'Great Vibes', cursive;
-    color: var(--pink);
-}
-
-#intro h1 {
-    font-size: clamp(40px, 8vw, 75px);
-    margin: 20px 0;
-    font-weight: 400;
-}
-
-#intro p {
-    color: #e7c5d1;
-    max-width: 400px;
-    line-height: 1.8;
-}
-
-.main-btn {
-    margin-top: 35px;
-    padding: 15px 35px;
-    border: 1px solid var(--pink);
-    background: var(--rose);
-    color: white;
-    border-radius: 50px;
-    font-size: 14px;
-    transition: .3s;
-    box-shadow: 0 0 25px #d76c9160;
-}
-
-.main-btn:hover {
-    transform: scale(1.07);
-    box-shadow: 0 0 40px #d76c91;
-}
-
-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 18px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-    background: #160c13d9;
-    backdrop-filter: blur(12px);
-}
-
-.logo {
-    font-family: 'Great Vibes', cursive;
-    color: var(--pink);
-    font-size: 30px;
-}
-
-nav a {
-    color: #f7dce5;
-    text-decoration: none;
-    font-size: 12px;
-    margin-left: 20px;
-}
-
-.hero {
-    min-height: 100vh;
-    padding: 130px 8% 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 65px;
-    flex-wrap: wrap;
-    background: radial-gradient(ellipse at 50% 40%, #492238, #160c13 70%);
-}
-
-.hero-text {
-    flex: 1;
-    min-width: 270px;
-    max-width: 540px;
-}
-
-.small-heading {
-    color: var(--pink);
-    letter-spacing: 5px;
-    font-size: 11px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(55px, 8vw, 100px);
-    color: #f6c0d1;
-    line-height: 1.15;
-    font-weight: 400;
-}
-
-.hero-text p {
-    color: #e9cbd6;
-    line-height: 2;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-.photo-frame {
-    width: min(340px, 80vw);
-    height: 440px;
-    padding: 10px;
-    border: 1px solid #e7a4bb;
-    border-radius: 180px 180px 20px 20px;
-    position: relative;
-    animation: glow 3s infinite alternate;
-}
-
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 180px 180px 15px 15px;
-}
-
-.photo-label {
-    position: absolute;
-    bottom: -25px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #d76c91;
-    border-radius: 30px;
-    padding: 10px 22px;
-    white-space: nowrap;
-    font-family: 'Great Vibes', cursive;
-    font-size: 23px;
-}
-
-section {
-    padding: 100px 8%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 55px;
-}
-
-.section-title h2 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(45px, 6vw, 70px);
-    color: var(--pink);
-    font-weight: 400;
-}
-
-.section-title p {
-    color: #c9aab6;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-top: 10px;
-}
-
-.about {
-    text-align: center;
-    background: #21111b;
-}
-
-.about-content {
-    max-width: 750px;
-    margin: auto;
-    color: #e8cbd6;
-    font-size: 14px;
-    line-height: 2.2;
-}
-
-.poems {
-    background: #160c13;
-}
-
-.poem-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.poem-card {
-    background: linear-gradient(145deg, #351a2b, #21121c);
-    border: 1px solid #713b56;
-    border-radius: 18px;
-    padding: 30px 25px;
-    transition: .4s;
-    opacity: 0;
-    transform: translateY(30px);
-}
-
-.poem-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.poem-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--pink);
-    box-shadow: 0 10px 35px #d76c9120;
-}
-
-.poem-number {
-    color: #d76c91;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-.poem-card h3 {
-    font-family: 'Great Vibes', cursive;
-    color: var(--pink);
-    font-size: 34px;
-    font-weight: 400;
-    margin: 15px 0;
-}
-
-.poem-card p {
-    color: #e9d2dc;
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    line-height: 2;
-    white-space: pre-line;
-}
-
-.verse {
-    border-top: 1px solid #704057;
-    padding-top: 18px;
-    margin-top: 20px;
-    color: #f2a9c1;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.letter {
-    background: #291522;
-    text-align: center;
-}
-
-.letter-box {
-    max-width: 750px;
-    margin: auto;
-    padding: 45px 30px;
-    border: 1px solid #b65c7d;
-    border-radius: 20px;
-    background: #381d2c;
-}
-
-.letter-box p {
-    color: #f0d6df;
-    line-height: 2.2;
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
-}
-
-.signature {
-    font-family: 'Great Vibes', cursive;
-    font-size: 40px;
-    color: var(--pink);
-    margin-top: 25px;
-}
-
-.surprise {
-    background: radial-gradient(circle, #472139, #160c13);
-    text-align: center;
-}
-
-#secret {
-    max-width: 600px;
-    margin: 30px auto 0;
-    color: #f5bdcf;
-    font-family: 'Great Vibes', cursive;
-    font-size: 38px;
-    opacity: 0;
-    transition: 1s;
-}
-
-#secret.show {
-    opacity: 1;
-}
-
-footer {
-    text-align: center;
-    padding: 40px 20px;
-    background: #10080e;
-    color: #d6a5b6;
-    font-size: 12px;
-}
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #ef9ab6;
-    pointer-events: none;
-    z-index: 50;
-    animation: floatUp linear forwards;
-}
-
-.petal {
-    position: fixed;
-    top: -30px;
-    pointer-events: none;
-    z-index: 40;
-    color: #ed9bb5;
-    animation: fall linear forwards;
-}
-
-.music-control {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    z-index: 200;
-    border: 1px solid #e9a3ba;
-    color: white;
-    background: #71324f;
-    border-radius: 50%;
-    width: 52px;
-    height: 52px;
-    font-size: 19px;
-    box-shadow: 0 0 20px #d76c9160;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-}
-
-@keyframes glow {
-    from { box-shadow: 0 0 15px #e18ba9; }
-    to { box-shadow: 0 0 45px #e18ba9; }
-}
-
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(500deg);
-        opacity: 0;
-    }
-}
-
-@media(max-width: 650px) {
-    nav {
-        padding: 15px 5%;
-    }
-
-    nav a {
-        margin-left: 9px;
-        font-size: 10px;
-    }
-
-    .hero {
-        text-align: center;
-        gap: 45px;
-    }
-
-    .hero-text {
-        order: 2;
-    }
-
-    .photo-frame {
-        order: 1;
-        height: 370px;
-    }
-
-    section {
-        padding: 75px 6%;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>With All My Heart — For Nkumbu Chishimba</title>
+  <meta name="description" content="Ten heartfelt poems, scripture, a personal love letter, and gentle music for Nkumbu Chishimba.">
+  <meta property="og:title" content="With All My Heart — For Nkumbu Chishimba">
+  <meta property="og:description" content="A personal love story rooted in faith, kindness, and gratitude.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="love-site">
+    <header class="site-header">
+      <a class="wordmark" href="#" id="home-link" aria-label="Return to opening">
+        <svg class="icon icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        With all my heart <span class="sr-only"> — Return to opening</span>
+      </a>
+      <span class="header-note" id="header-note">A little piece of my heart, for you.</span>
+      <nav class="site-nav" id="site-nav" aria-label="Our love story" hidden>
+        <a href="#poems">Words for you</a>
+        <a href="#reasons">Why I love you</a>
+        <a href="#letter">My letter</a>
+        <a href="#surprise">A little surprise</a>
+      </nav>
+    </header>
 
-<!-- INTRO -->
-<div id="intro">
-    <div class="intro-heart">♥</div>
-    <h1 class="script">For My Beautiful Girl</h1>
-    <p>I made something special for you. Every little detail comes from a heart that appreciates you.</p>
-    <button class="main-btn" onclick="openWebsite()">OPEN MY HEART ♥</button>
-</div>
-
-<nav>
-    <div class="logo">Our Love Story</div>
-    <div>
-        <a href="#home">Home</a>
-        <a href="#poems">Poems</a>
-        <a href="#letter">Love Letter</a>
-    </div>
-</nav>
-
-<!-- HERO -->
-<div class="hero" id="home">
-    <div class="hero-text">
-        <div class="small-heading">A LITTLE WORLD MADE FOR YOU</div>
-        <h1>My Beautiful Girl</h1>
-        <p>
-            Sometimes words are not enough to explain how much
-            someone means to you. So I created this little world
-            to remind you that you are loved, appreciated and
-            constantly in my prayers.
-        </p>
-        <button class="main-btn" onclick="document.getElementById('poems').scrollIntoView({behavior:'smooth'})">
-            READ MY HEART ♥
+    <main class="opening cinematic" id="opening">
+      <img class="cinematic-image" src="assets/roses.jpg" alt="Burgundy and blush roses surrounding a quiet, romantic space" width="1536" height="1024">
+      <div class="petals" aria-hidden="true">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+      </div>
+      <div class="opening-content">
+        <svg class="opening-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        <div class="eyebrow">For you. Always.</div>
+        <h1>Someone very special<br>deserves something<br><em>beautiful.</em></h1>
+        <p class="subtitle">Some feelings are too beautiful to keep inside.<br>So I made a little place for mine.</p>
+        <button class="romantic-button" id="open-heart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          Open My Heart
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-    </div>
+        <p class="small-note">Every word, every moment… just for you.</p>
+      </div>
+      <div class="opening-foot">MADE WITH LOVE <span>♡</span> GUIDED BY FAITH</div>
+    </main>
+    <div class="site-footer" id="opening-footer">A love story written with gratitude. <span>♡</span> And a heart full of you.</div>
 
-    <div class="photo-frame">
-        <!-- REPLACE YOUR PHOTO HERE -->
-        <img src="nku.jpeg" alt="My beautiful girlfriend">
-        <div class="photo-label">My favourite blessing ♥</div>
-    </div>
-</div>
-
-<!-- ABOUT -->
-<section class="about">
-    <div class="section-title">
-        <h2>A Little About You</h2>
-        <p>THINGS MY HEART WANTS YOU TO KNOW</p>
-    </div>
-    <div class="about-content">
-        I may not always find the perfect words to describe you,
-        but I hope you never question how special you are to me.
-
-        I thank God for your life, your smile, your presence
-        and the beautiful person you are becoming.
-
-        I don't promise that every day will be perfect,
-        but I pray that we continue learning, growing,
-        understanding and choosing love through every season.
-
-        You are more than just someone I love.
-        You are someone I genuinely want to see happy.
-    </div>
-</section>
-
-<!-- TEN POEMS -->
-<section class="poems" id="poems">
-    <div class="section-title">
-        <h2>Ten Pieces of My Heart</h2>
-        <p>WORDS WRITTEN WITH LOVE AND INSPIRED BY SCRIPTURE</p>
-    </div>
-
-    <div class="poem-grid">
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 01</span>
-            <h3>God's Beautiful Gift</h3>
-            <p>
-I never knew a person could become
-such a beautiful part of someone's story.
-
-Then you came into my life,
-and I found another reason to thank God.
-
-I don't see you as someone I simply found,
-but as someone whose presence I never want
-to take for granted.
-
-Every day I pray that God keeps you,
-guides you and gives you reasons to smile.
-            </p>
-            <div class="verse">"Every good gift and every perfect gift is from above." James 1:17</div>
+    <main id="love-content" hidden>
+      <section class="hero cinematic">
+        <img class="cinematic-image" src="assets/roses.jpg" alt="A garden of romantic burgundy and blush roses" width="1536" height="1024">
+        <div class="petals" aria-hidden="true">
+          <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
         </div>
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 02</span>
-            <h3>My Favourite Blessing</h3>
-            <p>
-Among all the beautiful things life can offer,
-there is something about you that stands out.
-
-Your presence brings a kind of happiness
-that words cannot fully explain.
-
-I don't need a perfect world
-to feel blessed.
-
-Sometimes I just need to remember
-that God allowed our paths to cross.
-            </p>
-            <div class="verse">"He who finds a wife finds what is good." Proverbs 18:22</div>
+        <div class="eyebrow">Nkumbu Chishimba · My favourite blessing</div>
+        <h1>To My <em>Beautiful Girl</em></h1>
+        <p class="hero-quote">“Every love story is beautiful, but I am grateful that God allowed me to be part of yours.”</p>
+        <div class="portrait-frame">
+          <img src="nku.jpeg" alt="Floral placeholder awaiting your beautiful photograph" width="208" height="258">
+          <svg class="portrait-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
         </div>
+        <p class="photo-caption">For Nkumbu, my most beautiful blessing.</p>
+        <a class="delicate-button" href="#poems">A few words from my heart <span>↓</span></a>
+        <div class="hero-scroll" aria-hidden="true">↓</div>
+      </section>
 
-        <div class="poem-card">
-            <span class="poem-number">POEM 03</span>
-            <h3>A Love That Is Patient</h3>
-            <p>
-I want a love that understands,
-not one that gives up when things get difficult.
+      <div class="chapter-band" id="poems">
+        <section class="section">
+          <div class="section-heading">
+            <div class="eyebrow">Chapter one · Words from the heart</div>
+            <h2>Ten poems. <em>One love.</em></h2>
+            <p>For all the things my heart feels, and words are still learning to say.</p>
+          </div>
+          <div class="poem-grid" id="poem-grid"></div>
+          <p class="poems-foot">Written for you. Rooted in His love.</p>
+        </section>
+      </div>
 
-A love that listens,
-a love that forgives,
-a love that chooses kindness even on hard days.
-
-I want us to learn each other,
-grow together and never stop trying.
-
-Because real love is not only about feelings,
-it is also about the choices we make.
-            </p>
-            <div class="verse">"Love is patient, love is kind." 1 Corinthians 13:4</div>
+      <section class="section" id="reasons">
+        <div class="section-heading">
+          <div class="eyebrow">Chapter two · The little things</div>
+          <h2>Reasons why <em>I love you</em></h2>
+          <p>Not just one reason. A thousand little ones. Here are a few I hold close.</p>
         </div>
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </section>
 
-        <div class="poem-card">
-            <span class="poem-number">POEM 04</span>
-            <h3>My Heart Has Found Its Home</h3>
-            <p>
-There are places where the heart feels safe,
-and there are people who make life feel warmer.
+      <div class="letter-band" id="letter">
+        <section class="letter-section">
+          <div class="section-heading">
+            <div class="eyebrow">Chapter three · Just between us</div>
+            <h2>A letter to <em>your heart</em></h2>
+          </div>
+          <svg class="reason-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          <p class="letter-excerpt">“If I could give you one thing, it would be the chance to see yourself through my eyes. Then you would know just how much you mean to me.”</p>
+          <button class="romantic-button" id="read-letter">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
+            Read My Love Letter
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="signature">Yours, with all my heart</div>
+        </section>
+      </div>
 
-I hope I become someone
-you can talk to without fear.
-
-Someone who listens when you are tired,
-celebrates when you win
-and stands beside you when life gets difficult.
-
-I want my love to feel like peace.
-            </p>
-            <div class="verse">"I have found the one whom my soul loves." Song of Solomon 3:4</div>
+      <section class="surprise-section" id="surprise">
+        <svg class="big-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        <div class="section-heading">
+          <div class="eyebrow">One more little thing</div>
+          <h2>Some things are better <em>felt.</em></h2>
+          <p>I saved a little something for you.</p>
         </div>
+        <button class="delicate-button" id="surprise-toggle"><span>♡</span> Your Little Surprise</button>
+        <p class="surprise-message" id="surprise-message" role="status" hidden>In a world of so many people, I am grateful that I get to know you. You don’t have to be perfect to be deeply loved. Today, tomorrow, and in the little moments between — I choose to care for you. ♡</p>
+      </section>
 
-        <div class="poem-card">
-            <span class="poem-number">POEM 05</span>
-            <h3>More Than Words Can Say</h3>
-            <p>
-If I could gather every beautiful word,
-I would still struggle to explain
-what you mean to me.
+      <footer class="site-footer">
+        Made with love <span>♡</span> Guided by faith<br>
+        <span class="block mt-3">“We love him, because he first loved us.” · 1 John 4:19</span>
+      </footer>
+    </main>
 
-Some feelings are too deep for sentences.
-
-But I hope my actions speak,
-my patience reassures you
-and my heart never makes you doubt
-that you are deeply appreciated.
-            </p>
-            <div class="verse">"To know this love that surpasses knowledge." Ephesians 3:19</div>
-        </div>
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 06</span>
-            <h3>I Choose You Every Morning</h3>
-            <p>
-Not only on the days when everything is beautiful,
-but even when life becomes difficult.
-
-I want to keep learning how to love you better.
-
-To understand your dreams,
-respect your heart
-and encourage everything good
-that God has placed inside you.
-
-Today and in the days ahead,
-I want to keep choosing us.
-            </p>
-            <div class="verse">"Where you go I will go." Ruth 1:16</div>
-        </div>
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 07</span>
-            <h3>Beautiful Beyond Words</h3>
-            <p>
-There is beauty in the way you smile,
-but there is something even deeper
-about the person you are.
-
-Your heart, your dreams,
-your little ways and your personality.
-
-I hope you always see yourself
-through eyes that recognise your worth.
-
-Never forget how wonderfully valuable you are.
-            </p>
-            <div class="verse">"You are altogether beautiful, my darling." Song of Solomon 4:7</div>
-        </div>
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 08</span>
-            <h3>A Love Covered in Grace</h3>
-            <p>
-We are two imperfect people
-still learning what love requires.
-
-There will be things to understand,
-moments to forgive
-and lessons that help us become better.
-
-I pray that our love is never built on pride,
-but on kindness, patience and grace.
-
-May God always be at the centre of it.
-            </p>
-            <div class="verse">"Above all these things put on love." Colossians 3:14</div>
-        </div>
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 09</span>
-            <h3>Through Every Season</h3>
-            <p>
-Life will bring different seasons,
-some filled with laughter,
-others that will test our strength.
-
-But I hope we never forget
-that beautiful things take time to grow.
-
-I want to celebrate your victories,
-encourage you through your challenges
-and pray with you through every season.
-            </p>
-            <div class="verse">"He has made everything beautiful in its time." Ecclesiastes 3:11</div>
-        </div>
-
-        <div class="poem-card">
-            <span class="poem-number">POEM 10</span>
-            <h3>Until God Writes Our Tomorrow</h3>
-            <p>
-I don't know everything tomorrow holds,
-but I know the God who holds tomorrow.
-
-So I pray for your dreams,
-your happiness and your future.
-
-May we become better people,
-stronger in faith and richer in love.
-
-And if God allows our story
-to keep growing through the years,
-I hope we look back with grateful hearts.
-            </p>
-            <div class="verse">"For I know the plans I have for you." Jeremiah 29:11</div>
-        </div>
-
+    <div class="music-control">
+      <button class="music-button" id="music-toggle" aria-label="Play background music" title="Play music">▶</button>
+      <span class="music-label" id="music-label">A little music for us</span>
+      <span class="music-bars" id="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <audio id="background-music" src="FLOATING - Cinek Lyrics ( Official Music Video).mp3" loop preload="none"></audio>
     </div>
-</section>
+  </div>
 
-<!-- LOVE LETTER -->
-<section class="letter" id="letter">
-    <div class="section-title">
-        <h2>A Letter From My Heart</h2>
-        <p>JUST FOR YOU</p>
+  <div class="dialog-overlay" id="dialog-overlay" hidden></div>
+  <section class="love-dialog" id="poem-dialog" role="dialog" aria-modal="true" aria-labelledby="poem-title" hidden>
+    <button class="dialog-close" id="close-poem" aria-label="Close poem">✕</button>
+    <div class="eyebrow" id="poem-theme"></div>
+    <h2 class="dialog-title" id="poem-title"></h2>
+    <p class="poem-lines" id="poem-lines"></p>
+    <div class="scripture">
+      <blockquote id="poem-verse"></blockquote>
+      <cite id="poem-reference"></cite>
+      <p id="poem-meaning"></p>
     </div>
-
-    <div class="letter-box">
-        <p>
-            My love,
-
-            I don't know if I will ever find enough words
-            to explain how much you mean to me.
-
-            I want you to know that I appreciate you.
-            I appreciate your presence, your heart,
-            your time and even the little things you do.
-
-            I pray that God continues to guide your steps,
-            protect your heart and make your dreams come true.
-
-            I want to be someone who adds peace to your life,
-            someone who supports you and someone who never
-            stops finding reasons to appreciate you.
-
-            Thank you for being you.
-
-            You are loved more than these words can explain.
-        </p>
-        <div class="signature">Forever with love ♥</div>
+    <div class="poem-navigation">
+      <button id="previous-poem" aria-label="Previous poem">←</button>
+      <span id="poem-count"></span>
+      <button id="next-poem" aria-label="Next poem">→</button>
     </div>
-</section>
+  </section>
 
-<!-- SURPRISE -->
-<section class="surprise">
-    <div class="section-title">
-        <h2>One Last Little Surprise</h2>
-        <p>THERE IS SOMETHING I WANT YOU TO KNOW</p>
+  <section class="love-dialog" id="letter-dialog" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <button class="dialog-close" id="close-letter" aria-label="Close love letter">✕</button>
+    <div class="eyebrow">From my heart to yours</div>
+    <h2 class="dialog-title" id="letter-title">My dearest Nkumbu,</h2>
+    <div class="full-letter">
+      <p>Some days I wish words were bigger, so they could hold everything I feel when I think of you. Until then, I hope these little words find their way to your heart.</p>
+      <p>I am grateful for you not just for the beautiful parts everyone can see, but for your kindness, your courage, and the person you are still becoming. You don’t have to have everything figured out. I don’t either. There is something beautiful about learning together.</p>
+      <p>I want to love you with more than lovely sentences. I want to listen when you need to be heard, be honest when it would be easier not to, and bring patience into the moments that ask for it. I want our friendship to feel safe, our laughter to feel easy, and our faith to keep drawing us closer to God.</p>
+      <p>Whatever tomorrow brings, I pray that we keep choosing kindness. That we celebrate each other’s growth. That we remember love is not about holding someone still, but helping them become more fully themselves.</p>
+      <p>Thank you for being you. For the joy of knowing you. For all the ordinary moments that feel extraordinary because you are part of them.</p>
     </div>
+    <p class="signature">Yours, with all my heart ♡</p>
+  </section>
 
-    <button class="main-btn" onclick="revealSecret()">
-        CLICK FOR A SURPRISE ♥
-    </button>
-
-    <div id="secret">
-        If I had to write my favourite chapter of life,
-        I would leave a special page for you.
-
-        I love you, my beautiful girl. ❤️
-    </div>
-</section>
-
-<footer>
-    Made with love, just for you. ♥
-    <p style="margin-top:10px;">Ephesians 3:17-19</p>
-</footer>
-
-<!-- MUSIC -->
-<audio id="music" loop>
-    <!-- Add your music file here -->
-    <source src="Dave - Raindance (ft. Tems) - Santan Dave.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music-control" onclick="toggleMusic()" id="musicBtn" title="Play or pause music">♫</button>
-
-<script>
-function openWebsite() {
-    document.getElementById('intro').classList.add('hide');
-    createHearts();
-}
-
-function revealSecret() {
-    document.getElementById('secret').classList.toggle('show');
-}
-
-const music = document.getElementById('music');
-const musicBtn = document.getElementById('musicBtn');
-
-function toggleMusic() {
-    if (music.paused) {
-        music.play().then(() => {
-            musicBtn.textContent = 'Ⅱ';
-        }).catch(() => {
-            alert('Please add your music file named our-song.mp3.');
-        });
-    } else {
-        music.pause();
-        musicBtn.textContent = '♫';
-    }
-}
-
-// Floating hearts
-function createHearts() {
-    setInterval(() => {
-        const heart = document.createElement('div');
-        heart.className = 'heart';
-        heart.innerHTML = '♥';
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.fontSize = (12 + Math.random() * 20) + 'px';
-        heart.style.animationDuration = (5 + Math.random() * 5) + 's';
-
-        document.body.appendChild(heart);
-
-        setTimeout(() => heart.remove(), 10000);
-    }, 800);
-}
-
-// Falling rose petals
-setInterval(() => {
-    if (document.getElementById('intro').classList.contains('hide')) {
-        const petal = document.createElement('div');
-        petal.className = 'petal';
-        petal.innerHTML = '✿';
-        petal.style.left = Math.random() * 100 + 'vw';
-        petal.style.fontSize = (12 + Math.random() * 18) + 'px';
-        petal.style.animationDuration = (7 + Math.random() * 5) + 's';
-
-        document.body.appendChild(petal);
-        setTimeout(() => petal.remove(), 12000);
-    }
-}, 1000);
-
-// Reveal poem cards as you scroll
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.poem-card').forEach(card => {
-    observer.observe(card);
-});
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
